@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Utama Ramadhan 1447H | Terlengkap</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Quicksand:wght@300;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root { --gold: #d4af37; --dark: #021a14; --glass: rgba(255, 255, 255, 0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body { background: var(--dark); color: #f8f9fa; scroll-behavior: smooth; overflow-x: hidden; }
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; }
+
+        /* Navbar Premium */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: rgba(2, 26, 20, 0.98); backdrop-filter: blur(15px); position: fixed; width: 100%; z-index: 1000; border-bottom: 2px solid var(--gold); }
+        .nav-links { display: flex; gap: 15px; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .hero-box { background: var(--glass); padding: 50px; border-radius: 40px; border: 1px solid rgba(212, 175, 55, 0.3); max-width: 900px; }
+        h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; color: var(--gold); }
+        .timer { display: flex; gap: 10px; justify-content: center; margin-top: 30px; }
+        .t-item { background: rgba(0,0,0,0.6); padding: 15px; border-radius: 15px; min-width: 70px; border: 1px solid var(--gold); }
+
+        /* General Section */
+        .section { padding: 80px 10%; text-align: center; }
+        .title-gold { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 40px; font-size: 2.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--glass); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); transition: 0.4s; text-align: left; }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); }
+
+        /* Tab Edukasi */
+        .tab-container { background: var(--glass); padding: 30px; border-radius: 20px; text-align: left; }
+        .tab-content { display: none; padding: 20px 0; border-top: 1px solid var(--gold); margin-top: 15px; }
+        .tab-active { display: block; }
+        .tab-btn { background: none; border: 1px solid var(--gold); color: var(--gold); padding: 10px 20px; cursor: pointer; border-radius: 5px; margin-right: 5px; margin-bottom: 10px; transition: 0.3s; }
+        .tab-btn.active { background: var(--gold); color: black; }
+
+        /* Sholat Table */
+        .sholat-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .sholat-table td { padding: 12px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .sholat-table .val { font-weight: bold; color: var(--gold); text-align: right; }
+
+        /* Recipes/Checklist */
+        .list-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.95rem; }
+        .list-item i { color: var(--gold); }
+
+        footer { padding: 40px; text-align: center; background: #010d0a; border-top: 1px solid var(--gold); }
+        .music-btn { position: fixed; bottom: 20px; right: 20px; background: var(--gold); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; color: #000; box-shadow: 0 0 15px var(--gold); }
+
+        @media (max-width: 768px) { .nav-links { display: none; } h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<nav>
+    <div class="logo">RAMADHAN<span>1447H</span></div>
+    <ul class="nav-links">
+        <li><a href="#ibadah">Jadwal</a></li>
+        <li><a href="#panduan">Panduan</a></li>
+        <li><a href="#kesehatan">Kesehatan</a></li>
+        <li><a href="#zakat">Zakat</a></li>
+        <li><a href="#ucapan">Kirim Ucapan</a></li>
+    </ul>
+</nav>
+
+<div class="music-btn" onclick="toggleMusic()"><i id="m-icon" class="fas fa-play"></i></div>
+<audio id="audio" loop src="https://download.quranicaudio.com/quran/mishari_rashid_al-afasy/001.mp3"></audio>
+
+<header class="hero">
+    <div class="hero-box" data-aos="zoom-in">
+        <p style="letter-spacing: 5px; color: var(--gold);">MAHAKARYA RAMADHAN</p>
+        <h1>Cahaya Kebahagiaan 1447H</h1>
+        <div class="timer">
+            <div class="t-item"><span id="d">00</span><p>Hari</p></div>
+            <div class="t-item"><span id="h">00</span><p>Jam</p></div>
+            <div class="t-item"><span id="m">00</span><p>Menit</p></div>
+            <div class="t-item"><span id="s">00</span><p>Detik</p></div>
+        </div>
+    </div>
+</header>
+
+<section id="ibadah" class="section">
+    <h2 class="title-gold" data-aos="fade-up">Pusat Data Ibadah</h2>
+    <div class="grid">
+        <div class="card" data-aos="fade-right">
+            <h3><i class="fas fa-moon"></i> Jadwal Imsakiyah</h3>
+            <p id="city-info" style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.7;">Lokasi: Mendeteksi...</p>
+            <table class="sholat-table">
+                <tr><td>Imsak</td><td class="val" id="imsak">--:--</td></tr>
+                <tr><td>Subuh</td><td class="val" id="subuh">--:--</td></tr>
+                <tr><td>Dzuhur</td><td class="val" id="dzuhur">--:--</td></tr>
+                <tr><td>Ashar</td><td class="val" id="ashar">--:--</td></tr>
+                <tr><td>Maghrib</td><td class="val" id="maghrib">--:--</td></tr>
+                <tr><td>Isya</td><td class="val" id="isya">--:--</td></tr>
+            </table>
+        </div>
+        <div class="card" data-aos="fade-left">
+            <h3><i class="fas fa-book-open"></i> Niat & Doa</h3>
+            <p class="arabic" style="font-size: 1.5rem; margin-top: 10px;">نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ لِلَّهِ تَعَالَى</p>
+            <p style="font-size: 0.85rem; font-style: italic;">"Nawaitu shauma ghadin 'an ada'i fardhi syahri ramadhana lillahi ta'ala."</p>
+            <hr style="margin: 15px 0; opacity: 0.1;">
+            <p class="arabic" style="font-size: 1.5rem;">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ</p>
+            <p style="font-size: 0.85rem; font-style: italic;">"Telah hilang haus, telah basah urat-urat, dan telah tetap pahala."</p>
+        </div>
+    </div>
+</section>
+
+<section id="panduan" class="section" style="background: rgba(0,0,0,0.2);">
+    <h2 class="title-gold" data-aos="fade-up">Edukasi & Tata Cara</h2>
+    <div class="tab-container" data-aos="fade-up">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'tarawih')">Sholat Tarawih</button>
+            <button class="tab-btn" onclick="openTab(event, 'faq')">Tanya Jawab Puasa</button>
+            <button class="tab-btn" onclick="openTab(event, 'resep')">Ide Takjil</button>
+        </div>
+        <div id="tarawih" class="tab-content tab-active">
+            <h4>Tata Cara Tarawih (8/20 Rakaat):</h4>
+            <div class="list-item"><i class="fas fa-circle"></i> Niat: "Ushalli sunnatat Tarawih rak'ataini..."</div>
+            <div class="list-item"><i class="fas fa-circle"></i> Dikerjakan setiap 2 rakaat salam.</div>
+            <div class="list-item"><i class="fas fa-circle"></i> Diakhiri dengan Sholat Witir 3 rakaat.</div>
+        </div>
+        <div id="faq" class="tab-content">
+            <h4>Hal-hal yang Membatalkan Puasa:</h4>
+            <p>- Makan & minum dengan sengaja.</p>
+            <p>- Memasukkan benda ke dalam lubang tubuh secara sengaja.</p>
+            <p>- Muntah dengan sengaja.</p>
+            <p>- Hilang akal atau gila.</p>
+        </div>
+        <div id="resep" class="tab-content">
+            <h4>Takjil Sehat:</h4>
+            <p>1. <b>Kurma Air Kelapa:</b> Energi instan & hidrasi maksimal.</p>
+            <p>2. <b>Smoothie Pisang Oat:</b> Mengenyangkan tanpa begah.</p>
+            <p>3. <b>Salad Buah Tanpa Mayonaise:</b> Ganti dengan yogurt rendah lemak.</p>
+        </div>
+    </div>
+</section>
+
+<section id="kesehatan" class="section">
+    <h2 class="title-gold" data-aos="fade-up">Kesehatan & Nutrisi</h2>
+    <div class="grid">
+        <div class="card">
+            <h4><i class="fas fa-glass-water"></i> Aturan Minum 2-4-2</h4>
+            <p>- 2 Gelas saat Berbuka</p>
+            <p>- 4 Gelas di Malam Hari</p>
+            <p>- 2 Gelas saat Sahur</p>
+        </div>
+        <div class="card">
+            <h4><i class="fas fa-running"></i> Waktu Olahraga Terbaik</h4>
+            <p>- 30 Menit sebelum Berbuka (Ringan)</p>
+            <p>- 2 Jam setelah Berbuka (Sedang)</p>
+        </div>
+    </div>
+</section>
+
+<section id="zakat" class="section" style="background: rgba(0,0,0,0.2);">
+    <h2 class="title-gold" data-aos="fade-up">Zakat & Sedekah</h2>
+    <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+        <p>Hitung Zakat Maal Anda (Simpanan Emas/Uang/Saham):</p>
+        <input type="number" id="harta" placeholder="Total Kekayaan (Rp)" style="margin-top: 20px;">
+        <button class="btn-gold" onclick="hitungZakat()" style="padding: 15px; background: var(--gold); border: none; cursor: pointer; width: 100%; border-radius: 10px; font-weight: bold; margin-top: 10px;">Hitung Zakat (2.5%)</button>
+        <h2 id="hasil-zakat" style="margin-top: 20px; color: var(--gold); display: none;"></h2>
+    </div>
+</section>
+
+<section id="ucapan" class="section">
+    <h2 class="title-gold" data-aos="fade-up">Salam Kemenangan</h2>
+    <div class="card" style="max-width: 700px; margin: 0 auto; text-align: center;">
+        <textarea id="pesan" rows="4" style="width: 100%; background: rgba(255,255,255,0.05); color: white; padding: 15px; border-radius: 10px; border: 1px solid var(--gold);">Assalamu'alaikum. Marhaban ya Ramadhan 1447H. Di bulan yang mulia ini, mari kita saling memaafkan dan meningkatkan ketakwaan. Selamat menjalankan ibadah puasa!</textarea>
+        <button onclick="kirimWA()" style="background: #25D366; color: white; padding: 15px; border: none; cursor: pointer; width: 100%; border-radius: 10px; font-weight: bold; margin-top: 15px;"><i class="fab fa-whatsapp"></i> Kirim ke Sahabat & Keluarga</button>
+    </div>
+</section>
+
+<footer>
+    <p>Portal Ramadhan 1447H - One Stop Spiritual Center</p>
+    <p style="opacity: 0.5; margin-top: 10px;">Semoga Ramadhan kali ini menjadi titik balik keberkahan hidup kita.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+    particlesJS('particles-js', { particles: { number: { value: 60 }, color: { value: '#d4af37' }, opacity: { value: 0.4 }, size: { value: 3, random: true }, move: { enable: true, speed: 1.2 } } });
+
+    // Countdown
+    const target = new Date("March 20, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const gap = target - new Date().getTime();
+        document.getElementById("d").innerText = Math.floor(gap / (1000 * 60 * 60 * 24));
+        document.getElementById("h").innerText = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("m").innerText = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById("s").innerText = Math.floor((gap % (1000 * 60)) / 1000);
+    }, 1000);
+
+    // Tabs
+    function openTab(evt, tabName) {
+        let contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) contents[i].classList.remove("tab-active");
+        let btns = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+        document.getElementById(tabName).classList.add("tab-active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Audio
+    let isPlay = false;
+    function toggleMusic() {
+        const a = document.getElementById("audio"), i = document.getElementById("m-icon");
+        isPlay ? (a.pause(), i.className="fas fa-play") : (a.play(), i.className="fas fa-pause");
+        isPlay = !isPlay;
+    }
+
+    // Zakat & WA
+    function hitungZakat() {
+        const val = document.getElementById('harta').value;
+        if(val > 0) {
+            document.getElementById('hasil-zakat').innerText = "Wajib Zakat: Rp " + (val * 0.025).toLocaleString('id-ID');
+            document.getElementById('hasil-zakat').style.display = "block";
+        }
+    }
+    function kirimWA() {
+        const msg = encodeURIComponent(document.getElementById('pesan').value);
+        window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    // Sholat & Lokasi
+    async function loadSholat() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=2`);
+                const d = await res.json();
+                const t = d.data.timings;
+                const ids = ['imsak', 'subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'];
+                const keys = ['Imsak', 'Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+                ids.forEach((id, i) => document.getElementById(id).innerText = t[keys[i]]);
+                document.getElementById('city-info').innerText = "Lokasi: Koordinat Otomatis Aktif";
+            }, () => fetchDefault());
+        }
+    }
+    async function fetchDefault() {
+        const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Jakarta&country=Indonesia&method=2');
+        const d = await res.json();
+        const t = d.data.timings;
+        document.getElementById('imsak').innerText = t.Imsak;
+        document.getElementById('subuh').innerText = t.Fajr;
+        document.getElementById('dzuhur').innerText = t.Dhuhr;
+        document.getElementById('ashar').innerText = t.Asr;
+        document.getElementById('maghrib').innerText = t.Maghrib;
+        document.getElementById('isya').innerText = t.Isha;
+        document.getElementById('city-info').innerText = "Lokasi: Jakarta (Default)";
+    }
+    loadSholat();
+</script>
+</body>
+</html>
